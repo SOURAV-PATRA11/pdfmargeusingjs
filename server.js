@@ -14,7 +14,7 @@ const upload = multer({ dest: 'uploads/' });
 app.use('/static', express.static('public'));  // 👈 ADD THIS
 app.use('/uploads', express.static('uploads'));
 
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, "templates/index.html"));
@@ -88,9 +88,9 @@ app.post('/marge', upload.array('pdfs'), (req, res) => {
            <ul>${fileLinks}</ul>
 
             <form action="/finalmerge" method="post">
-               ${req.files.map(file =>
-                    `<input type="hidden" name="files" value="${file.path}">`
-                ).join("")}
+              ${req.files.map(file =>
+                `<input type="hidden" name="files" value="${file.path}">`
+              ).join('')}
               <button type="submit" class="btn btn-success btn-block">Merge PDFs</button>
             </form>
           </div>
@@ -147,5 +147,5 @@ app.post('/finalmerge', async (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
+  console.log(`Server running on port ${port}`);
 });

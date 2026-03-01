@@ -5,10 +5,9 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
-  },
-  
+  "start": "node index.js",
+  "dev": "nodemon index.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -16,5 +15,8 @@
     "express": "^5.2.1",
     "multer": "^2.1.0",
     "pdf-merger-js": "^5.1.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
