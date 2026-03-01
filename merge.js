@@ -20,7 +20,7 @@ export const mergepdf = async (files) => {
 
     let d = new Date().getTime();
 
-    await merger.save(`public/${d}.pdf`);
+    await merger.save(`${d}.pdf`);
 
     return d;
 };

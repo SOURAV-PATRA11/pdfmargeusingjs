@@ -53,7 +53,7 @@ app.post('/marge', upload.array('pdfs'), (req, res) => {
 
   let fileLinks = req.files.map(file => {
     return `<li>
-              <a href="/uploads/${file.filename}" target="_blank">
+              <a href="/${file.filename}" target="_blank">
                 ${file.originalname}
               </a>
             </li>`;
@@ -117,7 +117,7 @@ app.post('/finalmerge', async (req, res) => {
     files = files.map(f => String(f));
     // Merge PDFs
     const d = await mergepdf(files);
-     const mergedFilePath = path.join(__dirname, 'public', `${d}.pdf`);
+     const mergedFilePath = path.join(__dirname,`${d}.pdf`);
     //res.send(mergedFilePath);
     // Delete uploaded input files
     files.forEach(file => {
